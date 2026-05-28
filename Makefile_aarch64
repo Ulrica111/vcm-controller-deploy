@@ -1,0 +1,24 @@
+# Makefile for aarch64 cross-compilation
+# 在甲方 Linux 系统上使用 /usr/local/bin/aarch64-none-elf-gcc 编译
+
+CC      = /usr/local/bin/aarch64-none-elf-gcc
+AR      = /usr/local/bin/aarch64-none-elf-ar
+CFLAGS  = -O2 -std=c99 -Wall -ffunction-sections -fdata-sections
+
+TARGET_LIB = libcontroller.a
+SRC        = libcontroller.c
+OBJ        = libcontroller.o
+
+.PHONY: all clean
+
+all: $(TARGET_LIB)
+
+$(OBJ): $(SRC) vcm_controller.h
+	$(CC) $(CFLAGS) -c $(SRC) -o $(OBJ)
+
+$(TARGET_LIB): $(OBJ)
+	$(AR) rcs $(TARGET_LIB) $(OBJ)
+	@echo "Done: $(TARGET_LIB)"
+
+clean:
+	rm -f $(OBJ) $(TARGET_LIB)
